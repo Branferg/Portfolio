@@ -1,0 +1,203 @@
+/* ─── Google Fonts (must come before tailwindcss import) ──── */
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap");
+
+@import "tailwindcss";
+
+/* ─── CSS Custom Properties / Palette A: Warm Systems (default) ─ */
+:root {
+  /* Palette A — Warm Systems (Indigo) */
+  --bg:          #FAFAF8;
+  --bg-secondary:#F4F4F0;
+  --surface:     #FFFFFF;
+  --border:      #E5E5E0;
+  --text-primary:#1A1A1A;
+  --text-secondary:#6B6B63;
+  --text-muted:  #9E9E95;
+  --accent:      #4F46E5;
+  --accent-hover:#4338CA;
+  --accent-soft: #EEF2FF;
+  --accent-rgb:  79, 70, 229;
+
+  /* Typography scale */
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+
+  /* Spacing */
+  --nav-height: 72px;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Palette B — Electric Ink (Lime on Dark) ─────────────── */
+/* To switch palettes, add class="palette-b" to <html> in layout.tsx */
+.palette-b {
+  --bg:          #0D0D0D;
+  --bg-secondary:#111111;
+  --surface:     #1A1A1A;
+  --border:      #2A2A2A;
+  --text-primary:#F0EDE6;
+  --text-secondary:#9E9E8F;
+  --text-muted:  #5A5A50;
+  --accent:      #C8FA64;
+  --accent-hover:#B8EA54;
+  --accent-soft: #1A2200;
+  --accent-rgb:  200, 250, 100;
+}
+
+/* ─── Dark Mode ────────────────────────────────────────────── */
+.dark {
+  --bg:          #111110;
+  --bg-secondary:#1A1A18;
+  --surface:     #222220;
+  --border:      #333330;
+  --text-primary:#F5F4F0;
+  --text-secondary:#A8A89E;
+  --text-muted:  #6B6B60;
+  --accent:      #6366F1;
+  --accent-hover:#818CF8;
+  --accent-soft: #1E1B4B;
+  --accent-rgb:  99, 102, 241;
+}
+
+/* ─── Base ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
+}
+
+/* ─── Typography helpers ────────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Focus styles (accessibility) ─────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Animated Mesh Gradient (Hero BG) ─────────────────────── */
+.mesh-gradient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mesh-gradient::before,
+.mesh-gradient::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  animation: meshFloat 12s ease-in-out infinite;
+}
+
+.dark .mesh-gradient::before,
+.dark .mesh-gradient::after { opacity: 0.15; }
+
+.mesh-gradient::before {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.6), transparent 70%);
+  top: -100px;
+  right: -100px;
+  animation-delay: 0s;
+}
+
+.mesh-gradient::after {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.4), transparent 70%);
+  bottom: -50px;
+  left: 10%;
+  animation-delay: -6s;
+}
+
+@keyframes meshFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -40px) scale(1.05); }
+  66%       { transform: translate(-20px, 20px) scale(0.97); }
+}
+
+/* ─── Grain overlay ─────────────────────────────────────────── */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── Card shine effect ─────────────────────────────────────── */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(var(--accent-rgb), 0.08) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.card-shine:hover::after { transform: translateX(100%); }
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--text-primary);
+}
+
+/* ─── Utility: section padding ─────────────────────────────── */
+.section-pad { padding-block: clamp(4rem, 8vw, 8rem); }
+.container   { max-width: 1200px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
